@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidyaVault - AI Learning Assistant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        h1 { color: #244b80; }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #244b80;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .answer {
+            background: #eaf3ff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        a { color: #244b80; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>AI Learning Assistant</h1>
+    <p>Learn school concepts in Kannada and English.</p>
+
+    <form method="POST">
+
+        <label>Class</label>
+        <select name="class_level">
+            {% for i in range(1, 11) %}
+            <option value="{{ i }}">Class {{ i }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Subject</label>
+        <select name="subject">
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>English</option>
+            <option>Social Science</option>
+            <option>Kannada</option>
+        </select>
+
+        <label>Preferred language</label>
+        <select name="language">
+            <option>English</option>
+            <option>Kannada</option>
+        </select>
+
+        <label>Enter a topic</label>
+        <input
+            type="text"
+            name="topic"
+            placeholder="Example: Photosynthesis"
+            required
+        >
+
+        <button type="submit">Explain Topic</button>
+    </form>
+
+    {% if answer %}
+    <div class="answer">
+        <h3>Learning Explanation</h3>
+        <p>{{ answer }}</p>
+    </div>
+    {% endif %}
+
+    <p><a href="/student_dashboard">← Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>

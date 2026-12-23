@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VidyaVault Textbook Library</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+        .book {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+        a {
+            display: inline-block;
+            background: #2457a7;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>VidyaVault Textbook Library</h1>
+    <p>Official school textbooks for Classes 1 to 10.</p>
+
+    {% for source in sources %}
+    <div class="book">
+        <h2>{{ source.curriculum }}</h2>
+        <p>{{ source.classes }}</p>
+
+        <a href="{{ source.url }}" target="_blank"
+           rel="noopener noreferrer">
+            Open Official Textbooks
+        </a>
+    </div>
+    {% endfor %}
+
+    <a href="{{ url_for('student_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

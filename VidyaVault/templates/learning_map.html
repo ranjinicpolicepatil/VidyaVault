@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VidyaVault - Learning Dependency Map</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .path {
+            background: #eaf3ff;
+            padding: 18px;
+            margin: 15px 0;
+            border-left: 5px solid #244b80;
+            border-radius: 8px;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #244b80;
+        }
+
+        h1, h2 { color: #244b80; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Learning Dependency Map</h1>
+
+    <p>
+        Follow the learning sequence to understand
+        foundational concepts before advanced topics.
+    </p>
+
+    {% for subject, topics in learning_paths.items() %}
+
+    <h2>{{ subject }}</h2>
+
+    {% for item in topics %}
+
+    <div class="path">
+        <h3>{{ loop.index }}. {{ item.topic }}</h3>
+        <p>{{ item.description }}</p>
+    </div>
+
+    {% if not loop.last %}
+    <div class="arrow">↓</div>
+    {% endif %}
+
+    {% endfor %}
+
+    {% endfor %}
+
+    <p>
+        <a href="/student_dashboard">Back to Dashboard</a>
+    </p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Textbook - VidyaVault</title>
+</head>
+<body>
+
+<h1>Upload Complete Textbook PDF</h1>
+<a href="{{ url_for('upload_textbook',
+textbook_id=textbook.textbook_id) }}">
+    Upload PDF (Teacher)
+</a>
+
+<h3>{{ textbook.textbook_title }}</h3>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Select textbook PDF:</label>
+    <input type="file" name="pdf" accept=".pdf,application/pdf" required>
+
+    <button type="submit">Upload Textbook</button>
+
+</form>
+
+<a href="/textbook-library">Back to Library</a>
+
+</body>
+</html>

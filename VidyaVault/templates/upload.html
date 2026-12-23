@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Learning Materials - VidyaVault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>VidyaVault</h1>
+    <h2>Teacher Upload Portal</h2>
+    <p>Share knowledge with students</p>
+</header>
+
+<main>
+
+    <h2>Upload Learning Materials</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/upload" method="POST"
+          enctype="multipart/form-data">
+
+        <label>Resource Title</label><br>
+        <input type="text" name="title"
+               placeholder="Enter resource title" required>
+
+        <br><br>
+
+        <label>Select Subject</label><br>
+        <select name="subject" required>
+            <option value="">Choose Subject</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="English">English</option>
+            <option value="Social Science">Social Science</option>
+            <option value="Kannada">Kannada</option>
+        </select>
+
+        <br><br>
+
+        <label>Select Class</label><br>
+        <select name="class_level" required>
+            <option value="">Choose Class</option>
+            {% for i in range(1, 11) %}
+                <option value="{{ i }}">Class {{ i }}</option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Select Curriculum</label><br>
+        <select name="curriculum" required>
+            <option value="">Choose Curriculum</option>
+            <option value="Karnataka State Board">
+                Karnataka State Board
+            </option>
+            <option value="NCERT">NCERT</option>
+        </select>
+
+        <br><br>
+
+        <label>Select Language</label><br>
+        <select name="language" required>
+            <option value="">Choose Language</option>
+            <option value="English">English</option>
+            <option value="Kannada">Kannada</option>
+        </select>
+
+        <br><br>
+
+        <label>Choose PDF or Document</label><br>
+        <input type="file" name="resource_file"
+               accept=".pdf,.doc,.docx" required>
+
+        <br><br>
+
+        <button type="submit">
+            Upload Resource
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/teacher_dashboard">Back to Teacher Dashboard</a>
+
+</main>
+
+<footer>
+    <p>VidyaVault © 2026 | Digital Learning Library</p>
+</footer>
+
+</body>
+</html>

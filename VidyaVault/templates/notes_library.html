@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidyaVault - Notes Library</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 { color: #244b80; }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #244b80;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .chapter {
+            background: #eef4fc;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        a { color: #244b80; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>VidyaVault Notes Library</h1>
+    <p>Chapter-wise study notes for students and teachers.</p>
+
+    <form method="GET" action="/notes-library">
+
+        <label>Select Class</label>
+        <select name="class_level" required>
+            {% for i in range(1, 11) %}
+            <option value="{{ i }}"
+            {% if selected_class == i %}selected{% endif %}>
+                Class {{ i }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Select Curriculum</label>
+        <select name="curriculum">
+            <option value="NCERT">NCERT</option>
+            <option value="Karnataka State Board">
+                Karnataka State Board
+            </option>
+        </select>
+
+        <label>Select Subject</label>
+        <select name="subject">
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>English</option>
+            <option>Social Science</option>
+            <option>Kannada</option>
+        </select>
+
+        <button type="submit">Find Chapters</button>
+    </form>
+
+    <hr>
+
+    <h2>Available Chapters</h2>
+
+    {% for chapter in chapters %}
+    <div class="chapter">
+        <h3>Chapter {{ chapter.chapter_number }}:
+            {{ chapter.chapter_name }}
+        </h3>
+        <p>{{ chapter.subject }} | Class {{ chapter.class_level }}</p>
+        <a href="/chapter-notes/{{ chapter.chapter_id }}">
+            View Notes
+        </a>
+    </div>
+
+    {% else %}
+    <p>No chapters found for the selected options.</p>
+    {% endfor %}
+
+    <p><a href="/student_dashboard">Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VidyaVault - Bilingual Concept Bridge</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, button {
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        input { width: 65%; }
+
+        button {
+            background: #244b80;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .panel {
+            background: #eaf3ff;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        td, th {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        @media(max-width: 600px) {
+            .columns { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Bilingual Concept Bridge</h1>
+    <p>Compare school concepts in Kannada and English.</p>
+
+    <form method="POST">
+        <label>Enter a concept:</label><br>
+        <input type="text" name="topic"
+               placeholder="Photosynthesis, Force, Water cycle, Fraction"
+               required>
+        <button type="submit">Compare</button>
+    </form>
+
+    {% if result %}
+    <div class="columns">
+        <div class="panel">
+            <h3>English Explanation</h3>
+            <p>{{ result.english }}</p>
+        </div>
+
+        <div class="panel">
+            <h3>ಕನ್ನಡ ವಿವರಣೆ</h3>
+            <p>{{ result.kannada }}</p>
+        </div>
+    </div>
+
+    <h3>Important Terminology</h3>
+
+    <table>
+        <tr>
+            <th>English</th>
+            <th>ಕನ್ನಡ</th>
+        </tr>
+
+        {% for term in result.terms %}
+        <tr>
+            <td>{{ term[0] }}</td>
+            <td>{{ term[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% elif request.method == 'POST' %}
+    <p>Concept not found. Try Photosynthesis, Force, Water cycle or Fraction.</p>
+    {% endif %}
+
+    <p><a href="/student_dashboard">Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>

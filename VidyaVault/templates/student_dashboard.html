@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VidyaVault Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 25px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        .header {
+            background: #2457a7;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0001;
+        }
+        .card a {
+            display: inline-block;
+            background: #2457a7;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+        .logout {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Welcome, {{ name }}!</h1>
+        <p>VidyaVault Student Learning Dashboard</p>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Textbook Library</h3>
+            <p>Access NCERT and Karnataka State Board textbooks.</p>
+            <a href="{{ url_for('textbook_library') }}">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>AI Learning Assistant</h3>
+            <p>Understand topics through simple explanations.</p>
+            <a href="{{ url_for('ai_assistant') }}">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Bilingual Concept Bridge</h3>
+            <p>Learn concepts in Kannada and English.</p>
+            <a href="{{ url_for('concept_bridge') }}">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Knowledge Gap Detector</h3>
+            <p>Test your understanding and identify learning gaps.</p>
+            <a href="{{ url_for('knowledge_gap') }}">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Smart Learning Path</h3>
+            <p>Explore topics in a structured learning sequence.</p>
+            <a href="{{ url_for('learning_map') }}">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Learning Resources</h3>
+            <p>Explore materials shared by teachers.</p>
+            <a href="{{ url_for('resources') }}">Open</a>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VidyaVault - Knowledge Gap Detector</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .question {
+            padding: 15px;
+            margin: 15px 0;
+            background: #f5f7fb;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #244b80;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .report {
+            background: #eaf3ff;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Knowledge Gap Detector</h1>
+    <p>Answer the questions to identify concepts that need revision.</p>
+
+    <form method="POST">
+
+        {% for q in questions %}
+        {% set i = loop.index0 %}
+
+        <div class="question">
+            <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+            {% for option in q.options %}
+            <label>
+                <input type="radio"
+                       name="q{{ i }}"
+                       value="{{ option }}"
+                       required>
+                {{ option }}
+            </label>
+            <br>
+            {% endfor %}
+        </div>
+
+        {% endfor %}
+
+        <button type="submit">Analyse My Learning</button>
+    </form>
+
+    {% if report %}
+    <div class="report">
+        <h2>Learning Gap Report</h2>
+
+        <h3>Score: {{ report.score }}/{{ report.total }}</h3>
+        <h3>Performance: {{ report.percentage }}%</h3>
+
+        {% if report.gaps %}
+            <h3>Concepts to Revise:</h3>
+            <ul>
+                {% for gap in report.gaps %}
+                <li>{{ gap }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Excellent! You answered every question correctly.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <p><a href="/student_dashboard">Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>
+

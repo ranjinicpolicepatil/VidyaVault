@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chapter Notes - VidyaVault</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .note {
+            background: #eaf3ff;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+        a { color: #244b80; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    {% if chapter %}
+        <h1>{{ chapter.chapter_name }}</h1>
+
+        <p>Class: {{ chapter.class_level }}</p>
+        <p>Subject: {{ chapter.subject }}</p>
+        <p>Curriculum: {{ chapter.curriculum }}</p>
+
+        <h2>Available Notes</h2>
+
+        {% for note in notes %}
+        <div class="note">
+            <h3>{{ note.title }}</h3>
+            <p>Language: {{ note.language }}</p>
+
+            <a href="{{ url_for('static', filename=note.file_path) }}"
+               target="_blank">
+                View / Download Notes
+            </a>
+        </div>
+        {% else %}
+            <p>No notes have been added for this chapter yet.</p>
+        {% endfor %}
+
+    {% else %}
+        <h2>Chapter not found</h2>
+    {% endif %}
+
+    <p><a href="/notes-library">Back to Notes Library</a></p>
+
+</div>
+</body>
+</html>

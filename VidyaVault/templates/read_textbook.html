@@ -1,0 +1,15 @@
+{% if textbook.file_path %}
+    <iframe
+        src="{{ url_for('static', filename=textbook.file_path) }}"
+        width="100%"
+        height="750px">
+    </iframe>
+{% elif textbook.official_url %}
+    <a href="{{ textbook.official_url }}"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit Official Textbook Source
+    </a>
+{% else %}
+    <p>PDF not available yet.</p>
+{% endif %}
